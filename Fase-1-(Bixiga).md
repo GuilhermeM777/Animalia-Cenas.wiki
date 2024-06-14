@@ -4,23 +4,72 @@ A Fase do Bixiga, é a primeira fase apresentada no jogo, aonde Suçu precisara 
 # Código 
 Nessa seção estará sendo tratado os códigos abordados nos personagens que possuem eles: Suçu e Joãozão.
 
-## Movimentação Jogador
+# Movimentação Jogador
 
 ***
 
-![image](https://github.com/GuilhermeM777/Animalia-Cenas/assets/127865701/dea9d19e-3997-4d30-9ac2-40dceae956da)
+![image](https://github.com/GuilhermeM777/Animalia-Cenas/assets/127865701/90b96fd2-1f5c-4cbb-9c02-50a44ab67101)
 
+### Explicação Código# 
+# MovimentoPr Script
 
-- public float moveSpeed = 5f; define uma variável pública chamada moveSpeed que controla a velocidade de movimento do personagem. O valor padrão é 5.
+Este script controla a movimentação horizontal e o pulo de um objeto no Unity usando um componente de física 2D (`Rigidbody2D`). Ele também detecta quando o objeto colide com o chão para gerenciar o estado de pulo.
 
-- public float jumpForce = 10f; define uma variável pública chamada jumpForce que controla a força do pulo do personagem. O valor padrão é 10.
+## Variáveis Públicas
+- `float speed = 30f`: A velocidade de movimento horizontal do objeto.
+- `float jumpForce = 10f`: A força do pulo do objeto.
 
-- public Transform groundCheck; define uma variável pública do tipo Transform chamada groundCheck. Isso será usado para verificar se o personagem está tocando o chão.
+## Variáveis Privadas
+- `bool isJumping = false`: Indica se o objeto está no ar (pulando).
+- `Rigidbody2D rb`: Referência ao componente `Rigidbody2D` do objeto.
 
-- public float groundCheckRadius = 0.2f; define uma variável pública chamada groundCheckRadius que determina o raio da área que será verificada para detectar o chão. O valor padrão é 0.2.
+## Métodos
 
-- public LayerMask groundLayer; define uma variável pública chamada groundLayer que especifica qual camada é considerada chão. Isso é útil para colisões e detecção de chão.
+### Start()
+Obtém a referência ao componente `Rigidbody2D`.
+
+### Update()
+Controla a lógica de movimento do objeto:
+- Move no eixo X com base nas teclas "A" (esquerda) e "D" (direita).
+- Faz o objeto pular quando a tecla "W" é pressionada, se o objeto não estiver no ar.
+
+### OnCollisionEnter2D(Collision2D collision)
+Verifica colisões do objeto:
+- Define `isJumping` para `false` quando colide com um objeto com a tag "Ground".
 
 ***
-![imagem_2024-06-13_225134957](https://github.com/GuilhermeM777/Animalia-Cenas/assets/127865701/59ae072e-7ee5-4ea7-aef8-583f17f3e3e7)
-![imagem_2024-06-13_225134957](https://github.com/GuilhermeM777/Animalia-Cenas/assets/127865701/59ae072e-7ee5-4ea7-aef8-583f17f3e3e7)
+# Movimentação Inimigo
+
+# InsignoMov Script
+
+Este script controla a movimentação de um objeto no Unity usando `Rigidbody2D` para simular a física. O objeto alterna entre se mover em diferentes direções baseadas em temporizadores.
+
+## Variáveis Públicas
+- `float speed = 50f`: A velocidade de movimento do objeto.
+
+## Variáveis Privadas
+- `Rigidbody2D rb`: Referência ao componente `Rigidbody2D` do objeto.
+- `bool isMovingY = true`: Indica se o objeto está se movendo no eixo Y.
+- `bool isMovingX = false`: Indica se o objeto está se movendo no eixo X.
+- `bool isMovingNegativeY = false`: Indica se o objeto está se movendo no eixo Y negativo.
+
+## Métodos
+
+### Start()
+Obtém a referência ao componente `Rigidbody2D`.
+
+### Update()
+Controla a lógica de movimento do objeto:
+- Move no eixo Y se `isMovingY` for `true`.
+- Move no eixo X se `isMovingX` for `true`.
+- Move no eixo Y negativo se `isMovingNegativeY` for `true`.
+
+### MoveInX()
+Define `isMovingX` para `true` para iniciar o movimento no eixo X.
+
+### MoveNegativeY()
+Define a velocidade para mover no eixo X negativo e programa a chamada de `MoveInNegativeY`.
+
+### MoveInNegativeY()
+Define `isMovingNegativeY` para `true` para iniciar o movimento no eixo Y negativo.
+
